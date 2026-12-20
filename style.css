@@ -5,7 +5,9 @@ body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding
 h1 { font-size: clamp(2rem, 8vw, 3.2rem); margin: 0; letter-spacing: -.06em; }
 header p { color: #bac7dd; }
 .eyebrow { color: #7dd3fc; text-transform: uppercase; font-weight: 700; font-size: .75rem; letter-spacing: .18em; margin: 0; }
-form, #secondPlayer { display: grid; gap: .5rem; }
+form, #secondPlayer, #difficultyOptions { display: grid; gap: .5rem; }
+.hint { color: #bac7dd; font-size: .85rem; margin: 0; }
+#matchMode { margin-top: 1rem; text-align: center; }
 form { margin-top: 1.5rem; }
 label { font-weight: 600; }
 input, select, button { font: inherit; border-radius: .65rem; padding: .75rem; }

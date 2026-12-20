@@ -19,6 +19,15 @@
         <option value="friend">Two players</option>
         <option value="computer">Vs computer</option>
       </select>
+      <div id="difficultyOptions" hidden>
+        <label for="difficulty">Computer difficulty</label>
+        <select id="difficulty" aria-describedby="difficultyHelp">
+          <option value="easy">Easy</option>
+          <option value="medium" selected>Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+        <p id="difficultyHelp" class="hint" aria-live="polite">Looks for immediate wins and blocks.</p>
+      </div>
       <label for="playerX">Player X</label>
       <input id="playerX" maxlength="24" placeholder="Player X">
       <div id="secondPlayer">
@@ -28,6 +37,7 @@
       <button type="submit">Start match</button>
     </form>
     <section id="match" hidden aria-label="Current match">
+      <p id="matchMode" class="hint"></p>
       <div class="scores">
         <div><span id="nameX"></span><strong id="scoreX">0</strong></div>
         <div><span>Draws</span><strong id="scoreDraw">0</strong></div>
