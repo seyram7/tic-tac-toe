@@ -53,7 +53,7 @@ The `script.js` file contains the logic for:
 
 1. Clone the repository or download the project files.
    ```bash
-   git clone https://github.com/your-username/tic-tac-toe.git
+   git clone https://github.com/seyram7/tic-tac-toe.git
    ```
 2. Open the `index.html` file in any web browser.
 
