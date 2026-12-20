@@ -1,118 +1,106 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const cells = document.querySelectorAll('.cell');
-    const statusText = document.getElementById('status');
-    const resetButton = document.getElementById('reset');
-    const startGameButton = document.getElementById('startGame');
-    const playerXInput = document.getElementById('playerX');
-    const playerOInput = document.getElementById('playerO');
-    const gameBoard = document.querySelector('.game-board');
-    const gameInfo = document.querySelector('.game-info');
+const setup = document.querySelector('#setup');
+const match = document.querySelector('#match');
+const mode = document.querySelector('#mode');
+const boardElement = document.querySelector('#board');
+const statusElement = document.querySelector('#status');
+const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+let board = [];
+let turn = 'X';
+let active = false;
+let names = { X: 'Player X', O: 'Player O' };
+let scores = { X: 0, O: 0, draw: 0 };
+let computer = false;
 
-    let currentPlayer = 'X';
-    let playerXName = '';
-    let playerOName = '';
-    let gameActive = false;
-    let board = ['', '', '', '', '', '', '', '', ''];
+function result(cells) {
+  const line = lines.find(([a,b,c]) => cells[a] && cells[a] === cells[b] && cells[a] === cells[c]);
+  if (line) return { winner: cells[line[0]], line };
+  return cells.every(Boolean) ? { winner: 'draw', line: [] } : null;
+}
 
-    const winningCombinations = [
-        [0, 1, 2],
-        [3, 4, 5],
-        [6, 7, 8],
-        [0, 3, 6],
-        [1, 4, 7],
-        [2, 5, 8],
-        [0, 4, 8],
-        [2, 4, 6]
-    ];
+function render(highlight = []) {
+  boardElement.replaceChildren();
+  board.forEach((mark, index) => {
+    const cell = document.createElement('button');
+    cell.type = 'button';
+    cell.className = 'cell' + (mark ? ' mark-' + mark : '') + (highlight.includes(index) ? ' winning' : '');
+    cell.textContent = mark;
+    cell.disabled = !active || Boolean(mark) || (computer && turn === 'O');
+    cell.setAttribute('aria-label', 'Row ' + (Math.floor(index / 3) + 1) + ', column ' + (index % 3 + 1) + (mark ? ', ' + mark : ', empty'));
+    cell.addEventListener('click', () => play(index));
+    boardElement.append(cell);
+  });
+  for (const key of ['X', 'O', 'draw']) {
+    document.querySelector('#score' + (key === 'draw' ? 'Draw' : key)).textContent = scores[key];
+  }
+}
 
-    // Function to start the game with player names
-    const startGame = () => {
-        playerXName = playerXInput.value || 'Player X';
-        playerOName = playerOInput.value || 'Player O';
+function moveForComputer() {
+  const empty = board.map((v, i) => v ? -1 : i).filter(i => i >= 0);
+  for (const mark of ['O', 'X']) {
+    const move = empty.find(i => {
+      const copy = [...board];
+      copy[i] = mark;
+      return result(copy)?.winner === mark;
+    });
+    if (move !== undefined) return move;
+  }
+  return [4, 0, 2, 6, 8, 1, 3, 5, 7].find(i => !board[i]);
+}
 
-        // Initialize game state
-        currentPlayer = 'X';
-        board = ['', '', '', '', '', '', '', '', ''];
-        gameActive = true;
+function play(index) {
+  if (!active || board[index]) return;
+  board[index] = turn;
+  const outcome = result(board);
+  if (outcome) {
+    active = false;
+    if (outcome.winner === 'draw') {
+      scores.draw++;
+      statusElement.textContent = 'Round drawn.';
+    } else {
+      scores[outcome.winner]++;
+      statusElement.textContent = names[outcome.winner] + ' wins!';
+    }
+    render(outcome.line);
+    return;
+  }
+  turn = turn === 'X' ? 'O' : 'X';
+  if (computer && turn === 'O') {
+    play(moveForComputer());
+    return;
+  }
+  statusElement.textContent = names[turn] + "'s turn";
+  render();
+}
 
-        // Show the game board and status
-        gameBoard.style.display = 'grid';
-        gameInfo.style.display = 'block';
-        statusText.textContent = `${playerXName}'s turn`;
+function newRound() {
+  board = Array(9).fill('');
+  turn = 'X';
+  active = true;
+  statusElement.textContent = names.X + "'s turn";
+  render();
+}
 
-        // Clear all cells
-        cells.forEach(cell => {
-            cell.textContent = '';
-            cell.classList.remove('X', 'O'); // Remove any X/O classes
-        });
-    };
-
-    // Function to reset the current game without asking for player names again
-    const resetGame = () => {
-        // Reset board and state
-        currentPlayer = 'X';
-        board = ['', '', '', '', '', '', '', '', ''];
-        gameActive = true;
-
-        // Update status and clear board
-        statusText.textContent = `${playerXName}'s turn`;
-        cells.forEach(cell => {
-            cell.textContent = '';
-            cell.classList.remove('X', 'O'); // Remove any X/O classes
-        });
-    };
-
-    // Function to check for winner or a draw
-    const checkWinner = () => {
-        let roundWon = false;
-
-        for (let i = 0; i < winningCombinations.length; i++) {
-            const [a, b, c] = winningCombinations[i];
-            if (board[a] && board[a] === board[b] && board[a] === board[c]) {
-                roundWon = true;
-                break;
-            }
-        }
-
-        if (roundWon) {
-            const winner = currentPlayer === 'X' ? playerXName : playerOName;
-            statusText.textContent = `${winner} Wins!`;
-            gameActive = false;
-            return;
-        }
-
-        if (!board.includes('')) {
-            statusText.textContent = 'It\'s a draw!';
-            gameActive = false;
-            return;
-        }
-
-        // Switch turns
-        currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
-        const nextPlayer = currentPlayer === 'X' ? playerXName : playerOName;
-        statusText.textContent = `${nextPlayer}'s turn`;
-    };
-
-    // Function to handle clicks on cells
-    const handleCellClick = (e) => {
-        const cell = e.target;
-        const index = cell.getAttribute('data-index');
-
-        if (board[index] !== '' || !gameActive) {
-            return;
-        }
-
-        // Mark cell with current player's symbol
-        board[index] = currentPlayer;
-        cell.textContent = currentPlayer;
-        cell.classList.add(currentPlayer); // Add class to color X or O
-
-        // Check for a winner or continue the game
-        checkWinner();
-    };
-
-    // Attach event listeners
-    startGameButton.addEventListener('click', startGame);
-    resetButton.addEventListener('click', resetGame);
-    cells.forEach(cell => cell.addEventListener('click', handleCellClick));
+mode.addEventListener('change', () => {
+  document.querySelector('#secondPlayer').hidden = mode.value === 'computer';
+});
+setup.addEventListener('submit', event => {
+  event.preventDefault();
+  computer = mode.value === 'computer';
+  names = {
+    X: document.querySelector('#playerX').value.trim() || 'Player X',
+    O: computer ? 'Computer' : document.querySelector('#playerO').value.trim() || 'Player O'
+  };
+  scores = { X: 0, O: 0, draw: 0 };
+  document.querySelector('#nameX').textContent = names.X;
+  document.querySelector('#nameO').textContent = names.O;
+  setup.hidden = true;
+  match.hidden = false;
+  newRound();
+});
+document.querySelector('#next').addEventListener('click', newRound);
+document.querySelector('#change').addEventListener('click', () => {
+  active = false;
+  match.hidden = true;
+  setup.hidden = false;
+  mode.focus();
 });

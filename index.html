@@ -1,41 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tic-Tac-Toe</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tic Tac Toe</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Tic-Tac-Toe</h1>
-        <div class="player-inputs">
-            <label for="playerX"> 
-                Player X Name:
-            </label>
-            <input type="text" id="playerX" placeholder="Enter Player X's name">
-            <br>
-            <label for="PlayerO">Player O Name:</label>
-            <input type="text" id="PlayerO" placeholder="Enter Player O's name">
-            <br>
-            <button id="startGame">Start Game</button>
-        </div>
-        <div class="game-board">
-            <div class="cell" data-index="0"></div>
-            <div class="cell" data-index="1"></div>
-            <div class="cell" data-index="2"></div>
-            <div class="cell" data-index="3"></div>
-            <div class="cell" data-index="4"></div>
-            <div class="cell" data-index="5"></div>
-            <div class="cell" data-index="6"></div>
-            <div class="cell" data-index="7"></div>
-            <div class="cell" data-index="8"></div>
-        </div>
-        <div class="game-info">
-            <h2 id="status">Player X's turn</h2>
-            <button id="reset">Reset Game</button>
-        </div>
-    </div>
-    <script src="script.js"></script>
+  <main class="app">
+    <header>
+      <p class="eyebrow">Game room</p>
+      <h1>Tic Tac Toe</h1>
+      <p>Three in a row wins. Play with a friend or the computer.</p>
+    </header>
+    <form id="setup">
+      <label for="mode">Game mode</label>
+      <select id="mode">
+        <option value="friend">Two players</option>
+        <option value="computer">Vs computer</option>
+      </select>
+      <label for="playerX">Player X</label>
+      <input id="playerX" maxlength="24" placeholder="Player X">
+      <div id="secondPlayer">
+        <label for="playerO">Player O</label>
+        <input id="playerO" maxlength="24" placeholder="Player O">
+      </div>
+      <button type="submit">Start match</button>
+    </form>
+    <section id="match" hidden aria-label="Current match">
+      <div class="scores">
+        <div><span id="nameX"></span><strong id="scoreX">0</strong></div>
+        <div><span>Draws</span><strong id="scoreDraw">0</strong></div>
+        <div><span id="nameO"></span><strong id="scoreO">0</strong></div>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+      <div id="board" class="board" aria-label="Game board"></div>
+      <div class="actions">
+        <button id="next" type="button">New round</button>
+        <button id="change" type="button" class="secondary">Change players</button>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
 </body>
 </html>
