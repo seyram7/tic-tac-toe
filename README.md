@@ -1,73 +1,56 @@
-# tic-tac-toe Game
-This project is a **2D Tic-Tac-Toe game**  built using  **HTML, CSS, and JavaScript.** It allows two players to take turns and play a classic Tic-Tac-Toe game. The interface is simple yet visually appealing, with user-friendly colours and hover effects for an enhanced experience.
+# Tic Tac Toe
 
-Players can input their names before the game starts, and their names are displayed during their turns. The game also checks for winners or ties and allows players to reset the game without losing player names.
+A classic 3×3 game built with HTML, CSS and JavaScript. Play with a friend or challenge the computer on a raised, perspective styled board.
 
-** Features**
+## Features
 
-- Two-player functionality: Players play with "X" and "O".
-- Player names: Players can enter their names before starting the game.
-- Dynamic game board: The game dynamically updates the board with "X" and "O" symbols.
-- Winning and draw conditions: The game checks for a winner or a draw and updates the status.
-- Reset game: Players can reset the game without re-entering their names.
-- User-friendly design: Includes responsive styling with hover effects and colour themes to differentiate between players.
+- Two player and computer modes
+- Easy, Medium and Hard computer difficulty
+- Raised tiles, dimensional X and O marks, and an optional flat board view
+- Player names, turn announcements, winning highlights and draw detection
+- Scores for each player and draws across rounds in the current match
+- Responsive layout and keyboard accessible board buttons
 
-** Technologies Used**
+## Run locally
 
-- HTML: For structuring the game layout.
-- CSS: For styling the game board, buttons, and user interface to create a visually appealing experience.
-- JavaScript: For handling game logic, including player turns, checking for winners, and resetting the game.
+No installation or build step is required.
 
-** File Structure**
+1. Clone or download this repository.
 
-```
-Tic-Tac-Toe/
-│
-├── index.html          The main HTML file
-├── style.css           CSS file for styling the game
-├── script.js           JavaScript file containing the game logic
-└── README.md           This README file
-```
-
- HTML (`index.html`)
-
-The `index.html` file contains the structure of the game, including the player input fields, game board, and buttons. It connects the stylesheet and JavaScript file.
-
- CSS (`style.css`)
-
-The `style.css` file handles the appearance of the game, making it more visually attractive. Key features include:
-- Hover effects on the game board cells.
-- Color differentiation for player symbols ("X" is red, "O" is green).
-- Responsive layout that works on various screen sizes.
-
- JavaScript (`script.js`)
-
-The `script.js` file contains the logic for:
-- Managing player turns.
-- Checking for win or draw conditions.
-- Resetting the game while preserving player names.
-
-** Game Setup and Instructions**
-
-** Getting Started**
-
-1. Clone the repository or download the project files.
    ```bash
    git clone https://github.com/seyram7/tic-tac-toe.git
+   cd tic-tac-toe
    ```
-2. Open the `index.html` file in any web browser.
 
-** How to Play**
+2. Open `index.html` in a browser. Keep `style.css` and `script.js` in the same folder.
 
-1. Enter player names: Input the names of Player X and Player O.
-2. Start the game: Click the "Start Game" button.
-3. Take turns: Players alternate between clicking on the empty cells to mark them with "X" or "O".
-4. Winning/Draw: The game will display a message when a player wins or if the game ends in a draw.
-5. Reset game: Press the "Reset Game" button to clear the board and start a new game without re-entering player names.
+## How to play
 
+1. Choose **Two players** or **Vs computer**.
+2. For computer play, choose a difficulty. Enter player names or use the defaults.
+3. Select **Start match**. X moves first. Take turns choosing empty squares.
+4. Get three marks in a row, column or diagonal to win. A full board without a winner is a draw.
+5. Select **New round** to keep the match scores, or **Change players** to return to setup and start a fresh match.
 
-** Future Improvements**
+Use **Use flat board view** to switch off the board tilt. You can also use Tab to move between available squares and Enter or Space to select one.
 
-- AI opponent: Add the option to play against a computer-controlled player.
-- Score tracker: Implement a system to track player scores across multiple games.
-- Animations: Add subtle animations for when a player marks a cell.
+## Computer difficulty
+
+| Level | Behaviour |
+| --- | --- |
+| Easy | Picks a random available square. |
+| Medium | Takes an immediate win or blocks an immediate loss, then prefers central or corner squares. |
+| Hard | Uses minimax to look ahead and choose an optimal move. |
+
+The computer plays O. Hard cannot lose when it plays correctly under the standard rules.
+
+## Project files
+
+| File | Purpose |
+| --- | --- |
+| `index.html` | Setup form, match controls and board container |
+| `style.css` | Responsive layout, board perspective and visual styling |
+| `script.js` | Game state, scoring, turn handling and computer moves |
+| `README.md` | Project overview and instructions |
+
+The game runs in the browser and does not require a server or external dependencies. Scores are kept in memory for the current match.
