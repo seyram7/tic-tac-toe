@@ -44,7 +44,13 @@
         <div><span id="nameO"></span><strong id="scoreO">0</strong></div>
       </div>
       <p id="status" role="status" aria-live="polite"></p>
-      <div id="board" class="board" aria-label="Game board"></div>
+      <div class="board-view">
+        <input id="flatView" type="checkbox">
+        <label for="flatView">Use flat board view</label>
+        <div class="board-stage">
+          <div id="board" class="board" role="group" aria-label="Game board"></div>
+        </div>
+      </div>
       <div class="actions">
         <button id="next" type="button">New round</button>
         <button id="change" type="button" class="secondary">Change players</button>
